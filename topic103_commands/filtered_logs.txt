@@ -1,0 +1,30 @@
+2026-02-10 00:54:29 URL:http://ftpmaster.internal/ubuntu/pool/main/libg/libgpg-error/libgpg-error0_1.47-3build2_amd64.deb [69990/69990] -> "/build/chroot//var/cache/apt/archives/partial/libgpg-error0_1.47-3build2_amd64.deb" [1]
+dpkg: warning: parsing file '/var/lib/dpkg/status' near line 5 package 'dpkg':
+dpkg: warning: parsing file '/var/lib/dpkg/status' near line 5 package 'dpkg':
+dpkg: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg: warning: ignoring pre-dependency problem!
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg-divert: warning: parsing file '/var/lib/dpkg/status' near line 25 package 'dpkg':
+dpkg: warning: parsing file '/var/lib/dpkg/status' near line 60 package 'dpkg':
+dpkg: warning: parsing file '/var/lib/dpkg/status' near line 60 package 'dpkg':
+dpkg: warning: ignoring pre-dependency problem!
+dpkg: warning: ignoring pre-dependency problem!
+dpkg: warning: ignoring pre-dependency problem!
+dpkg: warning: ignoring pre-dependency problem!
+dpkg: warning: ignoring pre-dependency problem!
+dpkg: warning: ignoring pre-dependency problem!
+dpkg: warning: ignoring pre-dependency problem!
+dpkg: warning: ignoring pre-dependency problem!
