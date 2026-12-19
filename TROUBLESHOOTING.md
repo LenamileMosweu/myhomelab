@@ -43,3 +43,12 @@ Port conflicts are common - always check availability first
   2. Under global mirrored networking mode, Node 1 and Node 3 attempted to bind to Port 22 simultaneously, inducing a socket configuration lock.
 * **Resolution:** Executed `sudo ssh-keygen -A` to force-generate host identities. Modified `/etc/ssh/sshd_config` to reassign Node 3's listening configuration to **Port 2222**, cleanly dividing network space lanes.
 
+---
+
+### Issue 7: `ps: command not found` on Node 3 (Fedora 44)
+
+Symptom:** Running `ps -eo pid,ppid,ni,comm` remotely over SSH (port `2222`) or locally failed with `bash: ps: command not found`.
+** Root Cause:** Node 3 was imported from a minimal official `fedora:latest` container tarball. Minimal container root filesystems omit standard process-monitoring utilities (`ps`, `top`, `free`, `pgrep`, `kill`) to keep the base image footprint small.
+** Diagnosis:** Checked binary availability via `command -ps || type ps` and queried the RPM database (`dnf provides */bin/ps`) to identify the missing upstream package (procps-ng`).
+** Resolution:** Installed `procps-ng on Node 3 (`sudo dnf install -y procps-ng`) and verified process table inspection and `nce` priority sorting worked as expected.
+
