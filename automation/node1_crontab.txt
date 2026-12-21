@@ -1,0 +1,6 @@
+# Hourly health & CPU load check (runs at minute 0 of every hour)
+0 * * * * echo "[$(date '+\%Y-\%m-\%d \%H: \%M')] Node1: $(uptime)" >> $HOME/projects/lemp-stack/automation/node1_hourly.log
+
+#Weekly disk & memory snapshot ( runs every Sunday 11:00 PM)
+0 23 * * 0 { ECHO "=== Weekly Check $(date) ==="; free -h; df -h /; } >> $HOME/projects/lemp-stack/automation/node1_weekly.log
+

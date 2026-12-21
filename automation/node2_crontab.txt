@@ -1,0 +1,5 @@
+#Hourly health & CPU load check
+0 * * * * echo "[$(date '+\%Y-\%m-\%d \%H: \%M')] Node2:$(uptime)" >> $HOME/cron_logs/node2_hourly.log
+
+#Weekly disk & memory snapshot
+0 23 * * 0 { echo "=== Weekly Check $(date) ==="; free -h; df -h /; } >> $HOME/cron_logs/node2_weekly.log
