@@ -1,0 +1,19 @@
+100+0 records in
+100+0 records out
+104857600 bytes (105 MB, 100 MiB) copied, 1.23451 s, 84.9 MB/s
+
+Welcome to fdisk (util-linux 2.39.3).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x19d082b2.
+
+Command (m for help): Created a new GPT disklabel (GUID: 94528F28-7B56-43AE-B6D7-0DBE530ED8A2).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-204766, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-204766, default 202751): 
+Created a new partition 1 of type 'Linux filesystem' and of size 50 MiB.
+
+Command (m for help): The partition table has been altered.
+Syncing disks.
+
