@@ -96,6 +96,12 @@ A small script on Node 1 (`~/projects/lemp-stack/analytics/monitor.py`) that rea
 
 Output: `memory_utilization_DESKTOP-HP3VGMTTG.png`
 
+### 7. Automated Health Audits & Centralized Log Collection(cron + scp)
+
+Each node runs native crontab jobs(hourly uptime load checks at minute 00 and weekly free -h / df -h resource snapshots on Sundays at 23:00) to practice LPIC-1 Objective 107.2 task automation.
+
+Because Nodes 2 and 3 store their logs locally in ~/cron_logs/ , Node 1 runs a scheduled scp collector job at minute 02( 2 * * * *) over custom SSH ports ( 2223 and 2222) to aggregate all hourly and weekly logs directly into automation/ for version-controlled review
+
 ## LPIC-1 coverage so far
 
 This lab and the accompanying 16-week study log cover **Exam 101** material:
@@ -113,3 +119,4 @@ This lab and the accompanying 16-week study log cover **Exam 101** material:
 - A basic cron job + log rotation example (Topic 107/108)
 - A simple shell script with error handling (Topic 105)
 - A short write-up per lab: what broke, how I diagnosed it, how I fixed it
+

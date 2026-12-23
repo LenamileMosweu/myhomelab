@@ -52,3 +52,17 @@ Symptom:** Running `ps -eo pid,ppid,ni,comm` remotely over SSH (port `2222`) or 
 ** Diagnosis:** Checked binary availability via `command -ps || type ps` and queried the RPM database (`dnf provides */bin/ps`) to identify the missing upstream package (procps-ng`).
 ** Resolution:** Installed `procps-ng on Node 3 (`sudo dnf install -y procps-ng`) and verified process table inspection and `nce` priority sorting worked as expected.
 
+### Issue 8: Gaps in Hourly cron Logs & Missing Multi-Node Log Files
+
+Symptom: node1_hourly.log recorded entries at 09:00 and 10:00 , skipped the overnight hours, and resumed at 07:00 the next morning. Additionally, node2_hourly.log and node3_hourly.log did not appear inside Node 1's automation/ directory.
+
+Root Cause:
+1 Host Sleep Behavior: systemctl status cron confirmed cron.service was already enabled and active (running) under systemd. However, when the windows host enters sleep/hibernation, WSL2 pauses execution; standard cron only fires for scheduled timestamps while the system is awake.
+
+2 Decentralized Storage: Nodes 2 and 3 wrote their cron outputs locally to ~/cron_logs/ on their own filesystems rather than Node 1's Git repository path.
+
+Resolution: 
+1 Verified cron.service(systemd) was enabled across boots without manual intervention
+2 Added a centralized collector job to Node 1's crontab (2 * * * * ) using scp over ports 2223 and 2222 to pull *.log files from Node 2 and 3 into ~/projects/lemp-stack/automation/ two minutes after each hourly check completes
+
+

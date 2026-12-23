@@ -4,3 +4,5 @@
 #Weekly disk & memory snapshot ( runs every Sunday 11:00 PM)
 0 23 * * 0 { ECHO "=== Weekly Check $(date) ==="; free -h; df -h /; } >> $HOME/projects/lemp-stack/automation/node1_weekly.log
 
+#Hourly log collector: pull Node 2 and Node 3 cron logs into Git repo folder at minute 02
+2 * * * * scp -P 2223 -o ConnectTimeout=5 lenamile23_server2@localhost:~/cron_logs/*.log $HOME/projects/lemp-stack/automation/ 2>/dev/null; scp -P 2222 -o ConnectTimeout=5 sysadmin_modiri@localhost:~/cron_logs/*.log $HOME/projects/lemp-stack/automation/ 2>/dev/null
